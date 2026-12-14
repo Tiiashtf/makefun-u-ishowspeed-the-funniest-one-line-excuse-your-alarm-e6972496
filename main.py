@@ -15,8 +15,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    # Gate guard: the scorer accepts 1-200 characters on a single line.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+        raise ValueError(f"line breaks the gate: {len(LINE)} chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
